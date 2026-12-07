@@ -10,12 +10,12 @@ Minimal steps to run the container as an I2P HTTP proxy:
 
 ```bash
 # In case you want to build the image yourself instead of pulling it from Docker Hub:
-# docker build -t h3nc4/i2pd-slim .
+# docker build -t docker.io/h3nc4/i2pd-slim .
 
 docker run -d --name i2pd \
   -p 127.0.0.1:4444:4444 -p 127.0.0.1:7070:7070 \
   -v i2pd-data:/var/lib/i2pd \
-  h3nc4/i2pd-slim
+  docker.io/h3nc4/i2pd-slim
 
 curl -x http://127.0.0.1:4444 http://7tbay5p4kzeekxvyvbf6v7eauazemsnnl2aoyqhg5jzpr5eke7tq.b32.i2p/   # stats.i2p
 ```
@@ -32,7 +32,7 @@ Tunnels go in `/etc/i2pd/tunnels.d/`, where i2pd reads every `.conf` file. Mount
 docker run -d --name i2pd \
   -v ./mysite.conf:/etc/i2pd/tunnels.d/mysite.conf:ro \
   -v i2pd-data:/var/lib/i2pd \
-  h3nc4/i2pd-slim
+  docker.io/h3nc4/i2pd-slim
 ```
 
 To replace the configuration wholesale instead, mount over `/etc/i2pd/i2pd.conf`, or pass `--conf=` with a path of your own after the image name. Passing any argument replaces the default `--datadir=/var/lib/i2pd --conf=/etc/i2pd/i2pd.conf`, so repeat whichever of the two you still want.
